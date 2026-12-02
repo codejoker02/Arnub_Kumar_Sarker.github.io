@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="twilight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnub Kumar Sarker — Cinematic Anime Portfolio</title>
+  <meta
+    name="description"
+    content="Nostalgic anime-inspired developer portfolio of Arnub Kumar Sarker — CSE undergraduate, software builder, and AI/ML enthusiast in Dhaka, Bangladesh."
+  />
+  <!-- Preload Hero Image Sequence (Anime First -> Personal Photo -> Scene III) -->
+  <link rel="preload" as="image" href="assets/profile-alt.jpg" />
+  <link rel="preload" as="image" href="assets/profile.png" />
+  <link rel="preload" as="image" href="assets/p2.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Short Optional Loading Intro (Non-blocking, instant Skip, respects reduced-motion) -->
+  <div class="intro-curtain" id="introCurtain" role="dialog" aria-label="Welcome intro">
+    <div class="intro-inner">
+      <div class="intro-frame">
+        <img src="assets/profile-alt.jpg" alt="Opening twilight anime scene" class="intro-img" />
+      </div>
+      <p class="intro-eyebrow">SCENE 00 // DHAKA TWILIGHT</p>
+      <h2 class="intro-title">Arnub Kumar Sarker</h2>
+      <p class="intro-sub">Entering nostalgic lo-fi space&hellip;</p>
+      <button class="btn btn-sm btn-outline intro-skip" id="introSkipBtn" type="button">Skip Intro</button>
+    </div>
+  </div>
+
+  <!-- Living Atmospheric Twilight Sky -->
+  <div class="twilight-sky" id="twilightSky" aria-hidden="true"></div>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="shooting-star" aria-hidden="true"></div>
+  <div class="clouds-layer" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+  <div class="light-leak light-leak-amber" aria-hidden="true"></div>
+  <div class="light-leak light-leak-sakura" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="sakuraCanvas" class="sakura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Interactive Secret Star -->
+  <button
+    class="secret-star"
+    id="secretStarBtn"
+    type="button"
+    aria-label="A glowing twilight star"
+    title="Make a wish under the twilight sky"
+  >&#10022;</button>
+
+  <!-- Sticky Frosted-Glass Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#home" class="brand" aria-label="Arnub Kumar Sarker Home">
+        <span class="brand-mark">AKS</span>
+        <span class="brand-text">
+          <span class="brand-name">Arnub Kumar Sarker</span>
+          <span class="brand-sub">CSE &middot; AI / ML &middot; Builder</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a
+          href="mailto:arnubkumar61@gmail.com?subject=Hello%20Arnub%20%E2%80%94%20Portfolio%20Inquiry"
+          class="btn btn-sm btn-outline nav-email-btn"
+          aria-label="Email Arnub directly"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Email Me</span>
+        </a>
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle day sunset mode and night twilight mode"
+          title="Switch Night Twilight / Day Sunset atmosphere"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="btn btn-sm btn-outline print-btn" id="printCvBtn" type="button" title="Download or Print CV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>CV</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section: Anime First, Gradual Personal Discovery -->
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <div class="hero-stage container">
+        <div class="hero-grid">
+          <!-- Left Narrative Column -->
+          <div class="hero-content reveal">
+            <div class="hero-top-meta">
+              <div class="scene-tag">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Scene 01 &middot; Southeast University</span>
+              </div>
+              <!-- Subtle Live Dhaka Timestamp -->
+              <div class="dhaka-clock" aria-label="Live local time in Dhaka, Bangladesh">
+                <span class="clock-time" id="dhakaTime">--:--:--</span>
+                <span class="clock-loc">DHAKA, BANGLADESH</span>
+              </div>
+            </div>
+
+            <h1 id="hero-title" class="hero-title">
+              <span class="hero-greeting">Developer &amp; AI/ML Enthusiast</span>
+              <span class="hero-name">Arnub Kumar Sarker</span>
+            </h1>
+
+            <p class="hero-specialization">
+              Transforming ideas into calm, dependable software &mdash;
+              <span class="typed-wrap">
+                <span id="typedRole">Python, Java &amp; Intelligent Systems</span><span class="cursor" aria-hidden="true">|</span>
+              </span>
+            </p>
+
+            <p class="hero-summary">
+              A Computer Science &amp; Engineering student in Dhaka who sees code as both a
+              science and an art. Begin inside a quiet twilight frame, then meet the builder
+              behind the desktop apps, algorithms, and AI foundations.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">
+                <span>View Projects</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a
+                href="mailto:arnubkumar61@gmail.com?subject=Hello%20Arnub%20%E2%80%94%20Let's%20Connect"
+                class="btn btn-cream"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Email Me</span>
+              </a>
+              <button class="btn btn-ghost" id="heroPrintCvBtn" type="button">
+                <span>Print CV</span>
+              </button>
+            </div>
+
+            <div class="hero-meta">
+              <a href="mailto:arnubkumar61@gmail.com" class="meta-chip">
+                <span>arnubkumar61@gmail.com</span>
+              </a>
+              <span class="meta-chip">Motijheel, Dhaka-1000</span>
+            </div>
+          </div>
+
+          <!-- Right Cinematic Portrait Sequence (ANIME FIRST -> PERSONAL PHOTO -> SCENE III) -->
+          <div class="hero-visual reveal">
+            <div class="portrait-frame-shell">
+              <div class="portrait-stage" id="portraitStage" aria-label="Cinematic hero image sequence">
+                <!-- Twilight scenery backdrop for transparent personal portrait -->
+                <div class="portrait-scenery" aria-hidden="true">
+                  <div class="scenery-moon"></div>
+                  <div class="scenery-horizon-glow"></div>
+                  <svg class="scenery-silhouettes" viewBox="0 0 400 180" preserveAspectRatio="none">
+                    <path d="M0 180 L0 132 L26 120 L52 132 L52 145 L88 145 L88 118 L122 106 L154 118 L154 142 L245 142 L245 112 L286 112 L286 135 L330 122 L362 122 L362 138 L400 126 L400 180 Z" fill="rgba(19, 22, 41, 0.72)" />
+                    <path d="M0 102 Q200 118 400 94" stroke="rgba(196, 181, 253, 0.25)" stroke-width="1" fill="none" />
+                    <path d="M0 112 Q200 128 400 105" stroke="rgba(244, 114, 182, 0.2)" stroke-width="0.9" fill="none" />
+                  </svg>
+                </div>
+
+                <!-- Scene 1 (OPENING / INITIAL LOAD): Uploaded Twilight Anime Image -->
+                <figure class="portrait-slide is-anime-1 is-active" data-index="0" data-label="Twilight Anime">
+                  <img
+                    src="assets/profile-alt.jpg"
+                    alt="Twilight anime opening portrait"
+                    class="portrait-img portrait-img-cover"
+                    width="736"
+                    height="736"
+                    decoding="async"
+                  />
+                </figure>
+
+                <!-- Scene 2 (REVEALED AFTER 6-8s): Personal Photograph -->
+                <figure class="portrait-slide is-personal" data-index="1" data-label="Arnub (Real)">
+                  <img
+                    src="assets/profile.png"
+                    alt="Arnub Kumar Sarker personal photograph"
+                    class="portrait-img portrait-img-primary"
+                    width="413"
+                    height="531"
+                    decoding="async"
+                  />
+                </figure>
+
+                <!-- Scene 3 (NEXT IN SEQUENCE): Anime Scene II -->
+                <figure class="portrait-slide is-anime-2" data-index="2" data-label="Sakura Frame">
+                  <img
+                    src="assets/p2.jpg"
+                    alt="Sakura anime portrait"
+                    class="portrait-img portrait-img-cover"
+                    width="564"
+                    height="564"
+                    decoding="async"
+                  />
+                </figure>
+
+                <!-- Cinematic Light Leak & Vignette Layer -->
+                <div class="portrait-transition-flare" id="portraitFlare" aria-hidden="true"></div>
+                <div class="portrait-vignette" aria-hidden="true"></div>
+              </div>
+
+              <!-- Relocated Metadata Bar: Cleanly BELOW the portrait (zero overlap!) -->
+              <div class="portrait-meta-bar">
+                <div class="meta-pill-item">
+                  <span class="meta-pill-label">Focus</span>
+                  <strong class="meta-pill-value">Python &middot; Java &middot; AI / ML</strong>
+                </div>
+                <div class="meta-pill-divider" aria-hidden="true"></div>
+                <div class="meta-pill-item">
+                  <span class="meta-pill-label">B.Sc. CSE</span>
+                  <strong class="meta-pill-value">2023 &ndash; Ongoing</strong>
+                </div>
+                <div class="meta-pill-divider" aria-hidden="true"></div>
+                <button
+                  class="scene-switch-btn"
+                  id="sceneSwitchBtn"
+                  type="button"
+                  title="Advance scene frame"
+                  aria-label="Switch portrait scene"
+                >
+                  <span class="scene-dot is-active" data-dot="0"></span>
+                  <span class="scene-dot" data-dot="1"></span>
+                  <span class="scene-dot" data-dot="2"></span>
+                  <span class="scene-label" id="sceneLabel">Twilight Anime</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="stat-strip">
+              <div class="stat-item">
+                <span class="stat-value">3</span>
+                <span class="stat-label">Core Software Builds</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">3</span>
+                <span class="stat-label">Languages Spoken</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">CP</span>
+                <span class="stat-label">Contest Programmer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distant Japanese Twilight Cityscape Silhouette -->
+      <div class="hero-horizon" aria-hidden="true">
+        <div class="horizon-mist"></div>
+        <svg class="horizon-svg" viewBox="0 0 1440 210" preserveAspectRatio="none">
+          <path d="M0 210 L0 140 Q180 95 360 130 T720 120 T1080 136 T1440 115 L1440 210 Z" fill="rgba(26, 29, 58, 0.55)" />
+          <g stroke="rgba(196, 181, 253, 0.28)" stroke-width="1.4" fill="none">
+            <line x1="160" y1="62" x2="160" y2="190" />
+            <line x1="146" y1="74" x2="174" y2="74" />
+            <line x1="590" y1="54" x2="590" y2="195" />
+            <line x1="576" y1="66" x2="604" y2="66" />
+            <line x1="1120" y1="58" x2="1120" y2="195" />
+            <line x1="1106" y1="70" x2="1134" y2="70" />
+            <path d="M0 80 Q80 96 160 74 Q375 112 590 66 Q855 110 1120 70 Q1280 96 1440 78" stroke-width="1" />
+            <path d="M0 90 Q80 105 160 82 Q375 120 590 76 Q855 118 1120 79 Q1280 104 1440 88" stroke-width="0.85" />
+          </g>
+          <path
+            d="M0 210 L0 164 L48 164 L48 144 L82 132 L116 144 L116 164 L190 164 L208 148 L244 148 L262 164 L320 164 L320 135 L356 122 L392 135 L392 164 L470 164 L485 150 L530 150 L542 164 L645 164 L645 138 L690 126 L735 138 L735 164 L820 164 L840 144 L895 144 L915 164 L995 164 L1010 128 L1048 118 L1086 128 L1086 164 L1185 164 L1200 144 L1255 144 L1270 164 L1350 164 L1372 134 L1412 134 L1440 146 L1440 210 Z"
+            fill="#0d1021"
+          />
+          <g fill="#F59E0B" opacity="0.68">
+            <rect x="74" y="152" width="7" height="9" rx="1" />
+            <rect x="86" y="152" width="7" height="9" rx="1" />
+            <rect x="348" y="142" width="8" height="10" rx="1" />
+            <rect x="684" y="144" width="7" height="9" rx="1" />
+            <rect x="1042" y="138" width="8" height="10" rx="1" />
+            <rect x="1220" y="154" width="6" height="8" rx="1" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Chapter Storytelling: About Me (Warm Sunset Cream Contrast) -->
+    <section id="about" class="section section-cream">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 // Story Chapters</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">
+            Every project and algorithm is a chapter &mdash; from Dhaka classrooms to AI systems.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="story-chapters">
+            <article class="card chapter-card reveal">
+              <span class="chapter-num">Chapter I &middot; Foundations</span>
+              <h3>Science meets craft in every line of code</h3>
+              <p>
+                I am a passionate Computer Science and Engineering undergraduate at
+                <strong>Southeast University</strong> in Tejgaon I/A, Dhaka (enrolled 2023),
+                following my SSC from Motijheel Govt. Boys&rsquo; High School (GPA 4.94) and HSC
+                from St. Gregory&rsquo;s High School &amp; College (GPA 4.50).
+              </p>
+            </article>
+
+            <article class="card chapter-card reveal">
+              <span class="chapter-num">Chapter II &middot; Building Software</span>
+              <h3>From desktop GUIs to modular OOP systems</h3>
+              <p>
+                I love transforming ideas into intuitive, reliable applications &mdash; whether
+                crafting a <strong>Python Tkinter</strong> note-taking interface or architecting
+                a modular <strong>Java Swing</strong> metro ticketing simulation with File I/O
+                persistence and structured algorithms.
+              </p>
+            </article>
+
+            <article class="card chapter-card reveal">
+              <span class="chapter-num">Chapter III &middot; Horizons</span>
+              <h3>AI, scientific Python, Linux &amp; continuous learning</h3>
+              <p>
+                Alongside competitive programming and working in <strong>Linux</strong> &amp;
+                <strong>Git/GitHub</strong>, I am exploring Artificial Intelligence, Machine
+                Learning, and image processing using <strong>NumPy</strong>,
+                <strong>Scikit-learn</strong>, and <strong>Scikit-image</strong> &mdash; coding
+                not just to build, but to make technology genuinely impactful.
+              </p>
+
+              <div class="signature-row">
+                <div>
+                  <span class="signature-caption">Signed &amp; Verified</span>
+                  <p class="signature-name">Arnub Kumar Sarker</p>
+                </div>
+                <img
+                  src="assets/signature.png"
+                  alt="Handwritten signature of Arnub Kumar Sarker"
+                  class="signature-img"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          </div>
+
+          <aside class="card languages-card reveal">
+            <h3>Profile &amp; Languages</h3>
+            <ul class="info-list">
+              <li>
+                <span class="info-key">University</span>
+                <span class="info-val">Southeast University (CSE)</span>
+              </li>
+              <li>
+                <span class="info-key">Location</span>
+                <span class="info-val">Motijheel, Dhaka-1000</span>
+              </li>
+              <li>
+                <span class="info-key">Phone</span>
+                <span class="info-val">+880 1533-306671</span>
+              </li>
+              <li>
+                <span class="info-key">Email</span>
+                <span class="info-val">arnubkumar61@gmail.com</span>
+              </li>
+            </ul>
+
+            <div class="lang-meters">
+              <h4>Spoken Languages</h4>
+              <div class="lang-item">
+                <div class="lang-head">
+                  <span>Bengali</span>
+                  <span class="lang-level">Native</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" style="--level: 100%"></div></div>
+              </div>
+              <div class="lang-item">
+                <div class="lang-head">
+                  <span>English</span>
+                  <span class="lang-level">B1 &ndash; Intermediate</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" style="--level: 68%"></div></div>
+              </div>
+              <div class="lang-item">
+                <div class="lang-head">
+                  <span>Japanese</span>
+                  <span class="lang-level">Basic &middot; Conversational Interest</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" style="--level: 32%"></div></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skill Constellation (Interactive Night Sky Star Map) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 // Skill Constellation</span>
+          <h2 class="section-title">Technical &amp; Soft Skills</h2>
+          <p class="section-subtitle">
+            Explore the twilight star map &mdash; select any star to view context and related builds.
+          </p>
+        </div>
+
+        <div class="constellation-layout reveal">
+          <div class="card constellation-sky" aria-label="Interactive technical skill star map">
+            <div class="constellation-filters" role="tablist" aria-label="Skill categories">
+              <button class="const-cat-btn active" data-cat="all" type="button">All Stars</button>
+              <button class="const-cat-btn" data-cat="languages" type="button">Languages</button>
+              <button class="const-cat-btn" data-cat="aiml" type="button">AI &amp; ML</button>
+              <button class="const-cat-btn" data-cat="gui" type="button">GUI &amp; OOP</button>
+              <button class="const-cat-btn" data-cat="tools" type="button">Linux &amp; Tools</button>
+            </div>
+
+            <div class="star-map-wrap">
+              <svg class="constellation-lines" viewBox="0 0 600 340" aria-hidden="true">
+                <g stroke="rgba(196, 181, 253, 0.25)" stroke-width="1.2" stroke-dasharray="4 4">
+                  <line x1="90" y1="88" x2="205" y2="62" />
+                  <line x1="205" y1="62" x2="145" y2="165" />
+                  <line x1="90" y1="88" x2="295" y2="112" />
+                  <line x1="295" y1="112" x2="410" y2="75" />
+                  <line x1="410" y1="75" x2="495" y2="148" />
+                  <line x1="205" y1="62" x2="265" y2="220" />
+                  <line x1="265" y1="220" x2="165" y2="275" />
+                  <line x1="265" y1="220" x2="395" y2="245" />
+                  <line x1="395" y1="245" x2="505" y2="268" />
+                </g>
+              </svg>
+
+              <div class="star-nodes" id="starNodes">
+                <button class="star-node is-selected" data-skill="python" data-cat="languages" style="left:15%;top:26%" type="button">
+                  <span class="star-glow"></span><span class="star-label">Python</span>
+                </button>
+                <button class="star-node" data-skill="java" data-cat="languages" style="left:34%;top:18%" type="button">
+                  <span class="star-glow"></span><span class="star-label">Java</span>
+                </button>
+                <button class="star-node" data-skill="c" data-cat="languages" style="left:24%;top:49%" type="button">
+                  <span class="star-glow"></span><span class="star-label">C</span>
+                </button>
+                <button class="star-node" data-skill="numpy" data-cat="aiml" style="left:49%;top:33%" type="button">
+                  <span class="star-glow"></span><span class="star-label">NumPy</span>
+                </button>
+                <button class="star-node" data-skill="sklearn" data-cat="aiml" style="left:68%;top:22%" type="button">
+                  <span class="star-glow"></span><span class="star-label">Scikit-learn</span>
+                </button>
+                <button class="star-node" data-skill="skimage" data-cat="aiml" style="left:82%;top:44%" type="button">
+                  <span class="star-glow"></span><span class="star-label">Scikit-image</span>
+                </button>
+                <button class="star-node" data-skill="swing" data-cat="gui" style="left:44%;top:65%" type="button">
+                  <span class="star-glow"></span><span class="star-label">Java Swing</span>
+                </button>
+                <button class="star-node" data-skill="tkinter" data-cat="gui" style="left:27%;top:81%" type="button">
+                  <span class="star-glow"></span><span class="star-label">Tkinter</span>
+                </button>
+                <button class="star-node" data-skill="linux" data-cat="tools" style="left:66%;top:72%" type="button">
+                  <span class="star-glow"></span><span class="star-label">Linux</span>
+                </button>
+                <button class="star-node" data-skill="git" data-cat="tools" style="left:84%;top:79%" type="button">
+                  <span class="star-glow"></span><span class="star-label">Git &amp; GitHub</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card skill-inspector" id="skillInspector">
+            <span class="section-eyebrow" id="skillCatLabel">Programming Language</span>
+            <h3 id="skillTitle">Python</h3>
+            <p id="skillDesc">
+              Used for building graphical desktop applications with Tkinter and exploring numerical
+              computing, machine learning, and image analysis.
+            </p>
+            <div class="inspector-block">
+              <span class="meta-pill-label">Context &amp; Related Work</span>
+              <p id="skillContext" class="inspector-context">
+                Core stack in the Note Saver desktop GUI project and scientific computing workflow.
+              </p>
+            </div>
+            <div class="inspector-block">
+              <span class="meta-pill-label">Soft Skills &amp; CS Core</span>
+              <div class="chip-cloud">
+                <span class="skill-chip">OOP</span>
+                <span class="skill-chip">Minimax</span>
+                <span class="skill-chip">Sorting &amp; Searching</span>
+                <span class="skill-chip">Problem Solving</span>
+                <span class="skill-chip">Teamwork</span>
+                <span class="skill-chip">Time Management</span>
+                <span class="skill-chip">Adaptability</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinematic 16:9 Project Showcase -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 // Featured Cinema Frames</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Desktop applications and algorithmic builds crafted with Python, Java Swing, and OOP principles.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by technology">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects</button>
+          <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python</button>
+          <button class="filter-btn" data-filter="java" role="tab" aria-selected="false">Java</button>
+          <button class="filter-btn" data-filter="algorithms" role="tab" aria-selected="false">Algorithms &amp; OOP</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Note Saver -->
+          <article class="card project-card reveal" data-tags="python gui">
+            <div class="project-preview preview-notes">
+              <div class="preview-window">
+                <div class="preview-bar"><span></span><span></span><span></span><em>note_saver.py</em></div>
+                <div class="preview-body">
+                  <div class="preview-line w-70"></div>
+                  <div class="preview-line w-90"></div>
+                  <div class="preview-line w-55"></div>
+                </div>
+              </div>
+              <span class="project-index">01</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category">Python &middot; Desktop GUI</span>
+              <h3 class="project-title">Note Saver</h3>
+              <p class="project-desc">
+                An intuitive note-taking desktop application enabling users to quickly create,
+                organize, and reliably store notes through a user-friendly GUI.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>Tkinter</span>
+                <span>GUI</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-outline open-project-btn" data-project="note-saver" type="button">
+                  Inspect Scene
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Metro Rail Ticket Management System -->
+          <article class="card project-card reveal" data-tags="java algorithms">
+            <div class="project-preview preview-metro">
+              <div class="preview-window">
+                <div class="preview-bar"><span></span><span></span><span></span><em>MetroTicketing.java</em></div>
+                <div class="preview-ticket">
+                  <strong>DHAKA METRO</strong>
+                  <span>Fare Calc &middot; File I/O</span>
+                </div>
+              </div>
+              <span class="project-index">02</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category">Java &middot; Systems &amp; OOP</span>
+              <h3 class="project-title">Metro Rail Ticket Management System</h3>
+              <p class="project-desc">
+                Desktop simulation of a complete metro rail ticketing workflow featuring ticket
+                booking, fare calculation, and persistent File I/O storage.
+              </p>
+              <div class="project-tags">
+                <span>Java</span>
+                <span>Java Swing</span>
+                <span>OOP</span>
+                <span>File I/O</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-outline open-project-btn" data-project="metro-rail" type="button">
+                  Inspect Scene
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Tic Tac Toe Game -->
+          <article class="card project-card reveal" data-tags="java algorithms">
+            <div class="project-preview preview-ttt">
+              <div class="preview-mini-grid" aria-hidden="true">
+                <span>X</span><span>O</span><span>X</span>
+                <span></span><span>X</span><span>O</span>
+                <span>O</span><span></span><span>X</span>
+              </div>
+              <span class="project-index">03</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category">Java &middot; AI &amp; Game Logic</span>
+              <h3 class="project-title">Tic Tac Toe Game</h3>
+              <p class="project-desc">
+                Strategy-driven Tic Tac Toe game in Java Swing combining Minimax game logic,
+                Insertion Sort for data handling, and modular OOP design.
+              </p>
+              <div class="project-tags">
+                <span>Java</span>
+                <span>Java Swing</span>
+                <span>Minimax</span>
+                <span>Sorting &amp; Searching</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-primary open-project-btn" data-project="tic-tac-toe" type="button">
+                  Play Minimax Demo
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & AI/ML Editorial Section -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 // Academic &amp; AI/ML Direction</span>
+          <h2 class="section-title">Research &amp; AI/ML Exploration</h2>
+          <p class="section-subtitle">
+            Foundational exploration in artificial intelligence, machine learning, and scientific image computing.
+          </p>
+        </div>
+
+        <div class="research-grid">
+          <article class="card research-card reveal">
+            <div class="research-head">
+              <span class="research-status">Ongoing Undergraduate Focus</span>
+              <span class="research-domain">Artificial Intelligence &amp; Game Search</span>
+            </div>
+            <h3>Adversarial Search &amp; Optimal Decision Systems</h3>
+            <p class="research-objective">
+              <strong>Objective:</strong> Applying game-tree search and heuristic evaluation to
+              deterministic decision environments.
+            </p>
+            <p class="research-method">
+              <strong>Methodology &amp; Stack:</strong> Implemented Minimax decision logic alongside
+              Insertion Sort and searching routines in Java Swing to evaluate state spaces cleanly.
+            </p>
+          </article>
+
+          <article class="card research-card reveal">
+            <div class="research-head">
+              <span class="research-status">Skill &amp; Library Foundation</span>
+              <span class="research-domain">Machine Learning &amp; Image Processing</span>
+            </div>
+            <h3>Scientific Computing, ML &amp; Computer Vision Toolkit</h3>
+            <p class="research-objective">
+              <strong>Objective:</strong> Building practical proficiency in numerical data pipelines,
+              classical machine learning workflows, and visual/image feature processing.
+            </p>
+            <p class="research-method">
+              <strong>Technologies:</strong> Python, NumPy, Scikit-learn, and Scikit-image on Linux,
+              forming the technical bridge toward applied AI/ML and image-analysis coursework.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory Wall — Scrapbook Polaroid Timeline (Warm Sunset Cream Contrast) -->
+    <section id="education" class="section section-cream">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 // Memory Wall</span>
+          <h2 class="section-title">Education &amp; Milestones</h2>
+          <p class="section-subtitle">
+            Polaroids along the road &mdash; academic milestones, contests, and community moments.
+          </p>
+        </div>
+
+        <div class="memory-wall">
+          <article class="polaroid-card reveal">
+            <div class="polaroid-photo tone-amber">
+              <span class="polaroid-year">2020</span>
+              <strong>SSC &middot; GPA 4.94</strong>
+            </div>
+            <div class="polaroid-caption">
+              <h3>Secondary School Certificate</h3>
+              <p>Motijheel Govt. Boys&rsquo; High School and College, Dhaka</p>
+            </div>
+          </article>
+
+          <article class="polaroid-card reveal">
+            <div class="polaroid-photo tone-sakura">
+              <span class="polaroid-year">2022</span>
+              <strong>HSC &middot; GPA 4.50</strong>
+            </div>
+            <div class="polaroid-caption">
+              <h3>Higher Secondary Certificate</h3>
+              <p>St. Gregory&rsquo;s High School &amp; College, Dhaka</p>
+            </div>
+          </article>
+
+          <article class="polaroid-card reveal">
+            <div class="polaroid-photo tone-indigo">
+              <span class="polaroid-year">2023 &ndash; Now</span>
+              <strong>B.Sc. CSE &middot; CGPA 2.88</strong>
+            </div>
+            <div class="polaroid-caption">
+              <h3>Southeast University</h3>
+              <p>Tejgaon I/A, Dhaka &mdash; Department of CSE (Ongoing)</p>
+            </div>
+          </article>
+
+          <article class="polaroid-card reveal">
+            <div class="polaroid-photo tone-violet">
+              <span class="polaroid-year">Community</span>
+              <strong>Clubs &amp; Contests</strong>
+            </div>
+            <div class="polaroid-caption">
+              <h3>SEU Computer Club &amp; CP</h3>
+              <p>Competitive programming contests, CSE-65 Football, Volunteer at Amar Somoy Amr Desh</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Hobbies Strip -->
+        <div class="card hobbies-banner reveal">
+          <div>
+            <span class="signature-caption">Off the Clock</span>
+            <h3>Personal Interests &amp; Hobbies</h3>
+          </div>
+          <div class="hobby-grid">
+            <span class="hobby-pill">Coding &amp; Experimenting</span>
+            <span class="hobby-pill">Creative Projects</span>
+            <span class="hobby-pill">Reading Novels</span>
+            <span class="hobby-pill">Watching Anime</span>
+            <span class="hobby-pill">Football</span>
+            <span class="hobby-pill">Gaming</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Retro Terminal -->
+    <section id="terminal" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 // Interactive Console</span>
+          <h2 class="section-title">Twilight Terminal</h2>
+          <p class="section-subtitle">
+            Explore portfolio data via commands: <code>help</code>, <code>about</code>, <code>skills</code>, <code>projects</code>, <code>research</code>, <code>contact</code>, <code>clear</code>.
+          </p>
+        </div>
+
+        <div class="card terminal-shell reveal" role="region" aria-label="Interactive portfolio terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title">arnub@dhaka-twilight:~</span>
+            <div class="terminal-quick-cmds">
+              <button class="term-chip" data-cmd="help" type="button">help</button>
+              <button class="term-chip" data-cmd="about" type="button">about</button>
+              <button class="term-chip" data-cmd="skills" type="button">skills</button>
+              <button class="term-chip" data-cmd="projects" type="button">projects</button>
+              <button class="term-chip" data-cmd="research" type="button">research</button>
+              <button class="term-chip" data-cmd="contact" type="button">contact</button>
+              <button class="term-chip" data-cmd="clear" type="button">clear</button>
+            </div>
+          </div>
+
+          <div class="terminal-output" id="terminalOutput" aria-live="polite">
+            <p class="term-line muted">Welcome to Arnub&rsquo;s Twilight Console. Type <strong>help</strong> and press Enter.</p>
+          </div>
+
+          <form class="terminal-input-row" id="terminalForm">
+            <label for="terminalInput" class="term-prompt">arnub@seu:~$&nbsp;</label>
+            <input
+              type="text"
+              id="terminalInput"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Enter command (help, about, skills, projects, research, contact, clear)"
+            />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Academic References -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">07 // Epilogue &amp; Connect</span>
+          <h2 class="section-title">Contact &amp; Academic References</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card contact-card reveal">
+            <h3>Let&rsquo;s Build Something Together</h3>
+            <p>
+              Whether you&rsquo;re reaching out about a software internship, an AI/ML study
+              collaboration, or a student engineering project, I&rsquo;d love to hear from you.
+            </p>
+
+            <!-- Prominent Direct Email Me Action -->
+            <div class="direct-email-banner">
+              <div class="direct-email-info">
+                <span class="contact-label">Direct Email</span>
+                <a href="mailto:arnubkumar61@gmail.com" class="direct-email-addr">arnubkumar61@gmail.com</a>
+              </div>
+              <a
+                href="mailto:arnubkumar61@gmail.com?subject=Portfolio%20Inquiry%20%E2%80%94%20Hello%20Arnub"
+                class="btn btn-primary"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Email Me</span>
+              </a>
+            </div>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <div>
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:+8801533306671" class="contact-value">+880 1533-306671</a>
+                </div>
+                <button class="copy-btn" data-copy="+880 1533-306671" type="button">Copy</button>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <span class="contact-label">Address</span>
+                  <span class="contact-value">B-93, F-3 AGB Colony, Motijheel, Dhaka-1000</span>
+                </div>
+                <button class="copy-btn" data-copy="arnubkumar61@gmail.com" type="button">Copy Email</button>
+              </div>
+            </div>
+
+            <!-- Improved Contact Form (honest mailto fallback) -->
+            <form class="quick-form" id="contactForm">
+              <h4>Send a Message <span class="form-note">(opens your email app)</span></h4>
+              <div class="form-row">
+                <input type="text" id="senderName" placeholder="Your Name" required aria-label="Your Name" />
+                <input type="email" id="senderEmail" placeholder="Your Email Address" required aria-label="Your Email Address" />
+              </div>
+              <input type="text" id="messageSubject" class="form-subject" placeholder="Subject" required aria-label="Subject" />
+              <textarea id="messageBody" rows="3" placeholder="Write your message..." required aria-label="Message"></textarea>
+              <button class="btn btn-cream" type="submit">Send Email</button>
+            </form>
+          </div>
+
+          <div class="references-stack reveal">
+            <article class="card ref-card">
+              <span class="ref-tag">Academic Reference 01</span>
+              <h3>Md. Ferdous Bin Hafiz</h3>
+              <p class="ref-role">Assistant Professor &middot; Department of CSE</p>
+              <p class="ref-org">Southeast University, Dhaka</p>
+              <div class="ref-links">
+                <a href="mailto:ferdous.binhafiz@seu.edu.bd">ferdous.binhafiz@seu.edu.bd</a>
+                <a href="tel:+8801967795110">+880 1967-795110</a>
+              </div>
+            </article>
+
+            <article class="card ref-card">
+              <span class="ref-tag">Academic Reference 02</span>
+              <h3>Farhad Uz Zaman</h3>
+              <p class="ref-role">Lecturer &middot; Department of CSE</p>
+              <p class="ref-org">Southeast University, Dhaka</p>
+              <div class="ref-links">
+                <a href="mailto:farhad.zaman@seu.edu.bd">farhad.zaman@seu.edu.bd</a>
+                <a href="tel:+8801676546443">+880 1676-546443</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark">AKS</span>
+        <div>
+          <p>Arnub Kumar Sarker &middot; CSE Portfolio</p>
+          <p class="footer-whisper" title="Easter egg">Under the same twilight sky &mdash; crafted with care in Dhaka.</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a
+          href="mailto:arnubkumar61@gmail.com?subject=Hello%20Arnub"
+          class="btn btn-sm btn-outline"
+        >Email Me</a>
+        <img src="assets/signature.png" alt="Arnub Kumar Sarker signature" class="footer-sig" loading="lazy" />
+        <a href="#top" class="back-to-top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Floating Lo-Fi Cassette Player (Muted/Stopped by Default — Play Only on User Click) -->
+  <aside class="lofi-player is-collapsed" id="lofiPlayer" aria-label="Optional ambient lo-fi music player">
+    <button class="lofi-toggle-pill" id="lofiExpandBtn" type="button" aria-expanded="false" aria-controls="lofiDeck">
+      <span class="cassette-icon" aria-hidden="true">&#9835;</span>
+      <span id="lofiMiniLabel">Lo-Fi Radio &middot; Off</span>
+    </button>
+
+    <div class="lofi-deck" id="lofiDeck" hidden>
+      <div class="lofi-deck-head">
+        <div>
+          <span class="meta-pill-label">Cassette Synth (Original)</span>
+          <strong class="lofi-track-title" id="lofiTrackTitle">Twilight over Motijheel</strong>
+        </div>
+        <button class="lofi-close" id="lofiCollapseBtn" type="button" aria-label="Minimize music player">&minus;</button>
+      </div>
+
+      <div class="lofi-visualizer" id="lofiVisualizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="lofi-progress-track" aria-hidden="true">
+        <div class="lofi-progress-fill" id="lofiProgressFill"></div>
+      </div>
+
+      <div class="lofi-controls">
+        <button class="btn btn-sm btn-primary" id="lofiPlayBtn" type="button">Play</button>
+        <button class="btn btn-sm btn-outline" id="lofiNextBtn" type="button" title="Switch chord progression">Next</button>
+        <button class="btn btn-sm btn-outline" id="lofiMuteBtn" type="button">Mute</button>
+        <input
+          type="range"
+          id="lofiVolume"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.35"
+          aria-label="Volume"
+          class="lofi-volume"
+        />
+      </div>
+    </div>
+  </aside>
+
+  <!-- Project Details / Interactive Demo Modal -->
+  <div class="modal-overlay" id="projectModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">&times;</button>
+      <span class="section-eyebrow" id="modalCategory"></span>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalSummary" class="modal-summary"></p>
+
+      <div class="modal-columns">
+        <div>
+          <h4>Problem &amp; Solution</h4>
+          <ul id="modalHighlights" class="modal-list"></ul>
+        </div>
+        <div>
+          <h4>Tech Stack</h4>
+          <div id="modalTags" class="chip-cloud"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Minimax Tic-Tac-Toe Demo -->
+      <div id="tttDemoWrap" class="ttt-demo" hidden>
+        <div class="ttt-header">
+          <div>
+            <h4>Interactive Minimax Demo</h4>
+            <p id="tttStatus" class="ttt-status">Your turn (X) vs Minimax AI (O)</p>
+          </div>
+          <button class="btn btn-sm btn-outline" id="tttReset" type="button">Reset Board</button>
+        </div>
+        <div class="ttt-board" id="tttBoard" role="grid" aria-label="Tic Tac Toe interactive board"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
